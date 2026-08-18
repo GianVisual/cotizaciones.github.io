@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>404 · Esta toma no existe | Gian Visuals</title>
+<meta name="description" content="La página que buscas no está en la línea de tiempo. Vuelve al inicio de Gian Visuals o escríbenos.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#080B14">
+<meta property="og:title" content="404 · Esta toma no existe — Gian Visuals">
+<meta property="og:description" content="El clip que buscas se quedó fuera del corte final.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B14'/%3E%3Cpath d='M18 20h28v6H24v12h12v-5h-7v-6h13v17H18z' fill='%234F7DF9'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   GIAN VISUALS — 404 "MEDIA OFFLINE"
+   Concepto: monitor de cámara + línea de tiempo de edición.
+   Paleta corporativa GV: azul #4F7DF9 + cian #38BDF8 · dark cinema
+   ================================================================ */
+:root{
+    --bg:#080B14;
+    --bg-2:#05070E;
+    --grad:linear-gradient(92deg,#38BDF8 0%,#4F7DF9 100%);
+    --grad-strong:linear-gradient(120deg,#38BDF8 0%,#4F7DF9 55%,#2563EB 100%);
+    --metal:linear-gradient(180deg,#F5F9FF 0%,#8FA7CA 100%);
+    --primary:#4F7DF9;
+    --cyan:#38BDF8;
+    --glow:rgba(79,125,249,.45);
+    --soft:#9DBBE6;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.16);
+    --white:#fff;
+    --muted:#93A0BC;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --t:all .35s var(--ease);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+    background:var(--bg);color:var(--white);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.6;
+    overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:6px}
+.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== ESCENARIO ===== */
+.stage{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    background:
+        radial-gradient(120% 90% at 50% -10%,rgba(79,125,249,.16) 0%,transparent 55%),
+        radial-gradient(90% 70% at 82% 108%,rgba(56,189,248,.11) 0%,transparent 60%),
+        linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+    overflow:hidden;isolation:isolate;
+}
+
+/* Capas atmosféricas */
+.layer{position:absolute;inset:0;pointer-events:none}
+#dust{z-index:1;opacity:.85;width:100%;height:100%}
+.beam{
+    z-index:1;background:
+        linear-gradient(103deg,transparent 44%,rgba(79,125,249,.10) 50%,transparent 56%),
+        linear-gradient(77deg,transparent 62%,rgba(56,189,248,.07) 67%,transparent 72%);
+    animation:beam 14s ease-in-out infinite;
+}
+@keyframes beam{0%,100%{opacity:.55;transform:translateX(-1.5%)}50%{opacity:1;transform:translateX(1.5%)}}
+.spot{
+    position:fixed;top:0;left:0;width:min(58vw,640px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(79,125,249,.20) 0%,rgba(56,189,248,.07) 42%,transparent 68%);
+    filter:blur(24px);mix-blend-mode:screen;transform:translate3d(-50%,-50%,0);
+    z-index:2;pointer-events:none;opacity:0;transition:opacity .6s ease;
+}
+.scan{
+    z-index:6;background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);
+    mix-blend-mode:overlay;
+}
+.sweep{
+    z-index:6;background:linear-gradient(180deg,transparent 0%,rgba(159,196,255,.09) 50%,transparent 100%);
+    height:26vh;top:-30vh;bottom:auto;mix-blend-mode:screen;animation:sweep 9s linear infinite;
+}
+@keyframes sweep{0%{transform:translateY(0)}100%{transform:translateY(150vh)}}
+.grain{
+    z-index:7;opacity:.055;mix-blend-mode:overlay;animation:grain .8s steps(4) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
+.vig{z-index:7;box-shadow:inset 0 0 190px 46px rgba(0,0,0,.62)}
+
+/* Marcas de encuadre */
+.mark{position:absolute;width:clamp(20px,3.4vw,40px);height:clamp(20px,3.4vw,40px);border:2px solid rgba(255,255,255,.22);z-index:8;pointer-events:none}
+.mark.m-tl{top:clamp(14px,2.2vw,26px);left:clamp(14px,2.2vw,26px);border-right:0;border-bottom:0}
+.mark.m-tr{top:clamp(14px,2.2vw,26px);right:clamp(14px,2.2vw,26px);border-left:0;border-bottom:0}
+.mark.m-bl{bottom:clamp(14px,2.2vw,26px);left:clamp(14px,2.2vw,26px);border-right:0;border-top:0}
+.mark.m-br{bottom:clamp(14px,2.2vw,26px);right:clamp(14px,2.2vw,26px);border-left:0;border-top:0}
+
+.shell{position:relative;z-index:5;flex:1;display:flex;flex-direction:column;width:100%;max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(24px,5vw,58px) clamp(18px,2.6vh,30px)}
+
+/* ===== HUD ===== */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Kanit',sans-serif;font-weight:800;font-size:clamp(1.06rem,1.5vw,1.32rem);letter-spacing:-.01em;transition:var(--t)}
+.brand:hover{opacity:.82}
+.hud-r{display:flex;align-items:center;gap:clamp(10px,1.6vw,20px);font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.rec{display:inline-flex;align-items:center;gap:8px;color:#E7EEFB}
+.rec i{width:9px;height:9px;border-radius:50%;background:#4F7DF9;box-shadow:0 0 12px var(--glow);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{0%,45%{opacity:1}55%,100%{opacity:.18}}
+.tc{color:#DCE7FA;letter-spacing:.1em;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(12,19,34,.55)}
+.hud .hide-s{display:inline}
+
+/* ===== NÚCLEO ===== */
+.core{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 190px);padding:clamp(16px,3vh,44px) 0}
+
+/* Titular con aberración cromática */
+.g404{position:relative;margin:0;line-height:.92;isolation:isolate;width:max-content;max-width:100%}
+.g404 span{
+    display:block;font-family:'Kanit',sans-serif;font-weight:900;
+    font-size:clamp(3.6rem,18.5vw,11.6rem);letter-spacing:-.03em;white-space:nowrap;
+}
+.g404 .base{background:var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 22px 70px rgba(0,0,0,.6)}
+.g404 .ab{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none;will-change:transform,opacity}
+.g404 .ab.c{color:var(--cyan)}
+.g404 .ab.b{color:var(--primary)}
+.g404 .slice{
+    position:absolute;inset:0;opacity:0;pointer-events:none;color:#fff;
+    -webkit-clip-path:inset(42% 0 44% 0);clip-path:inset(42% 0 44% 0);
+}
+.g404.on .ab.c{opacity:.92;animation:abL .42s steps(3) 1}
+.g404.on .ab.b{opacity:.92;animation:abR .42s steps(3) 1}
+.g404.on .slice{opacity:1;animation:slice .42s steps(4) 1}
+@keyframes abL{0%{transform:translate(0,0)}30%{transform:translate(-13px,4px)}60%{transform:translate(7px,-6px)}100%{transform:translate(0,0)}}
+@keyframes abR{0%{transform:translate(0,0)}30%{transform:translate(12px,-5px)}60%{transform:translate(-8px,5px)}100%{transform:translate(0,0)}}
+@keyframes slice{0%{transform:translateX(0);-webkit-clip-path:inset(42% 0 44% 0);clip-path:inset(42% 0 44% 0)}
+                 35%{transform:translateX(22px);-webkit-clip-path:inset(18% 0 66% 0);clip-path:inset(18% 0 66% 0)}
+                 70%{transform:translateX(-16px);-webkit-clip-path:inset(63% 0 22% 0);clip-path:inset(63% 0 22% 0)}
+                 100%{transform:translateX(0);opacity:0}}
+
+.h1{font-family:'Kanit',sans-serif;font-weight:700;font-size:clamp(1.6rem,4vw,3.05rem);letter-spacing:-.02em;line-height:1.06;margin-top:clamp(8px,1.6vh,20px)}
+.h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.lead{margin-top:clamp(13px,1.8vh,22px);max-width:53ch;font-size:clamp(.97rem,1.25vw,1.1rem);color:#B9C6DE;line-height:1.7}
+.lead b{color:#fff;font-weight:600}
+
+.cta{display:flex;gap:13px;flex-wrap:wrap;margin-top:clamp(20px,3.4vh,40px)}
+.btn{
+    display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:15px 30px;border-radius:60px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:.98rem;line-height:1;cursor:pointer;
+    border:1px solid transparent;transition:var(--t);position:relative;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-p{background:var(--grad-strong);color:#fff;box-shadow:0 12px 32px var(--glow)}
+.btn-p:hover{box-shadow:0 18px 44px var(--glow);filter:brightness(1.07)}
+.btn-g{background:rgba(255,255,255,.05);color:#fff;border-color:var(--line-2)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.btn:active{transform:scale(.98)}
+
+/* ===== LÍNEA DE TIEMPO ===== */
+.tl{position:relative;z-index:5}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:.66rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.now{color:#DCE7FA;display:inline-flex;align-items:center;gap:8px;min-width:0}
+.now b{font-weight:600;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ruler{height:13px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,transparent 1px 42px)}
+
+.track{position:relative;display:grid;grid-template-columns:1.1fr 1fr .66fr 1fr .94fr;gap:9px;margin-top:9px}
+.clip{
+    position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+    min-height:96px;padding:12px 14px;border-radius:13px;overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(31,44,76,.68) 0%,rgba(13,19,34,.72) 100%);
+    transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+a.clip:hover,a.clip:focus-visible{transform:translateY(-4px);border-color:rgba(79,125,249,.65);box-shadow:0 16px 38px rgba(3,7,18,.7)}
+a.clip:hover .ct,a.clip:focus-visible .ct{color:#fff}
+a.clip::after{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s var(--ease);pointer-events:none;
+    background:linear-gradient(180deg,rgba(79,125,249,.16) 0%,transparent 70%);
+}
+a.clip:hover::after,a.clip:focus-visible::after{opacity:1}
+.cn{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.ct{font-family:'Kanit',sans-serif;font-weight:600;font-size:clamp(.94rem,1.25vw,1.08rem);letter-spacing:-.01em;color:#E8EFFB;transition:color .3s var(--ease);display:flex;align-items:center;gap:9px}
+.ct svg{width:15px;height:15px;flex:none;color:var(--cyan)}
+.wf{display:flex;align-items:flex-end;gap:2px;height:20px;opacity:.62}
+.wf i{flex:1;min-width:1px;border-radius:1px;background:var(--grad);opacity:.8}
+
+.clip.gap{
+    border:1px dashed rgba(79,125,249,.5);align-items:center;justify-content:center;text-align:center;gap:8px;
+    background:
+        repeating-linear-gradient(45deg,rgba(79,125,249,.11) 0 9px,rgba(8,11,20,0) 9px 18px),
+        linear-gradient(180deg,rgba(16,24,44,.6),rgba(8,11,20,.7));
+}
+.gap .lbl{font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.gap .num{font-family:'Kanit',sans-serif;font-weight:800;font-size:1.4rem;color:#fff;letter-spacing:-.01em;line-height:1}
+.gap .flat{width:100%;height:1px;background:repeating-linear-gradient(90deg,rgba(157,187,230,.75) 0 5px,transparent 5px 10px)}
+
+.play{position:absolute;top:-15px;bottom:-7px;left:0;width:2px;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg,#fff 0%,rgba(56,189,248,.85) 40%,rgba(56,189,248,0) 100%);
+    box-shadow:0 0 14px rgba(56,189,248,.85);will-change:transform}
+.play::before{content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:13px;height:11px;background:#fff;border-radius:2px;clip-path:polygon(0 0,100% 0,50% 100%);box-shadow:0 0 12px rgba(56,189,248,.9)}
+
+.tl-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(14px,2.2vh,22px);padding-top:14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.tl-foot .tagline{font-family:'Instrument Serif',serif;font-style:italic;font-size:1rem;color:var(--soft)}
+.tl-foot a{transition:var(--t)}
+.tl-foot a:hover{color:#fff}
+.fl{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:900px){
+    .track{grid-template-columns:1fr 1fr}
+    .clip.gap{grid-column:1 / -1;min-height:74px;flex-direction:row;justify-content:center;gap:14px}
+    .gap .flat{width:38px}
+    .play{display:none}
+    .ruler{display:none}
+}
+@media (max-width:620px){
+    .hud .hide-s{display:none}
+    .core{padding:clamp(20px,4vh,40px) 0}
+    .lead{font-size:.95rem}
+    .cta{gap:10px}
+    .btn{width:100%;justify-content:center}
+    .tl-head{font-size:.6rem}
+    .clip{min-height:76px;padding:11px 12px;gap:9px}
+    .clip.gap{min-height:64px}
+    .wf{height:14px}
+    .core{min-height:calc(100svh - 150px);padding:clamp(16px,3vh,36px) 0}
+    .tl-foot{font-size:.74rem;gap:10px}
+}
+@media (max-width:390px){
+    .clip{padding:10px 11px}
+    .ct{font-size:.9rem;gap:7px}
+    .cn{font-size:.55rem}
+}
+
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion:reduce){
+    .beam,.sweep,.grain,.rec i{animation:none!important}
+    .g404.on .ab,.g404.on .slice{animation:none!important;opacity:0!important}
+    .spot{display:none}
+    .btn,.clip,a.clip::after{transition:none}
+    a.clip:hover,a.clip:focus-visible{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="stage">
+    <canvas id="dust" class="layer" aria-hidden="true"></canvas>
+    <div class="layer beam" aria-hidden="true"></div>
+    <div class="spot" id="spot" aria-hidden="true"></div>
+    <div class="layer sweep" aria-hidden="true"></div>
+    <div class="layer scan" aria-hidden="true"></div>
+    <div class="layer grain" aria-hidden="true"></div>
+    <div class="layer vig" aria-hidden="true"></div>
+    <span class="mark m-tl" aria-hidden="true"></span>
+    <span class="mark m-tr" aria-hidden="true"></span>
+    <span class="mark m-bl" aria-hidden="true"></span>
+    <span class="mark m-br" aria-hidden="true"></span>
+
+    <div class="shell">
+
+        <!-- ===== HUD DE CÁMARA ===== -->
+        <header class="hud">
+            <a class="brand" href="https://gianvisuals.com">GIAN <span class="grad-text">VISUALS</span></a>
+            <div class="hud-r mono">
+                <span class="rec"><i aria-hidden="true"></i> REC</span>
+                <span class="hide-s">4K · 24 FPS</span>
+                <span class="hide-s">ISO 800</span>
+                <span class="tc" id="tc">00:00:00:00</span>
+            </div>
+        </header>
+
+        <!-- ===== NÚCLEO ===== -->
+        <main class="core">
+            <div class="g404" id="g404" aria-hidden="true">
+                <span class="base">¡Oh vaya!</span>
+                <span class="ab c">¡Oh vaya!</span>
+                <span class="ab b">¡Oh vaya!</span>
+                <span class="slice">¡Oh vaya!</span>
+            </div>
+
+            <h1 class="h1">Esta toma <em>no existe.</em></h1>
+            <p class="lead">
+                Ese enlace apunta a un clip que se quedó <b>fuera del corte final</b>.
+                Elige otra escena aquí abajo y seguimos rodando.
+            </p>
+
+            <div class="cta">
+                <a class="btn btn-p" href="https://gianvisuals.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+                    Volver al inicio
+                </a>
+                <a class="btn btn-g" id="wa" href="#" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.53 3.76 1.46 5.32L2 22l4.97-1.6a9.8 9.8 0 0 0 5.07 1.4h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2zm5.72 13.9c-.24.68-1.42 1.32-1.95 1.36-.5.05-.97.23-3.28-.69-2.76-1.09-4.5-3.94-4.63-4.12-.14-.18-1.1-1.47-1.1-2.81s.7-1.99.95-2.26c.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.35-.41.47-.14.14-.28.29-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.23 2.22 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+                    Escríbenos por WhatsApp
+                </a>
+            </div>
+        </main>
+
+        <!-- ===== LÍNEA DE TIEMPO ===== -->
+        <section class="tl" aria-label="Otras secciones del sitio">
+            <div class="tl-head">
+                <span>Timeline · gianvisuals.com</span>
+                <span class="now mono">Reproduciendo:&nbsp;<b id="now">—</b></span>
+            </div>
+            <div class="ruler" aria-hidden="true"></div>
+
+            <div class="track" id="track">
+                <a class="clip" href="https://gianvisuals.com" data-name="Inicio">
+                    <span class="cn"><span>Clip 01</span><span aria-hidden="true">00:12</span></span>
+                    <span class="ct">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+                        Inicio
+                    </span>
+                    <span class="wf" aria-hidden="true"></span>
+                </a>
+
+                <a class="clip" href="https://links.gianvisuals.com" data-name="Trabajos">
+                    <span class="cn"><span>Clip 02</span><span aria-hidden="true">00:48</span></span>
+                    <span class="ct">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                        Trabajos
+                    </span>
+                    <span class="wf" aria-hidden="true"></span>
+                </a>
+
+                <div class="clip gap" id="gap">
+                    <span class="lbl">Media offline</span>
+                    <span class="num mono">404</span>
+                    <span class="flat" aria-hidden="true"></span>
+                </div>
+
+                <a class="clip" id="wa2" href="#" target="_blank" rel="noopener" data-name="WhatsApp">
+                    <span class="cn"><span>Clip 03</span><span aria-hidden="true">01:04</span></span>
+                    <span class="ct">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.8 8.8 0 0 1-4-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+                        WhatsApp
+                    </span>
+                    <span class="wf" aria-hidden="true"></span>
+                </a>
+
+                <a class="clip" href="mailto:cotizaciones@gianvisuals.com" data-name="Cotizaciones">
+                    <span class="cn"><span>Clip 04</span><span aria-hidden="true">02:16</span></span>
+                    <span class="ct">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+                        Cotizaciones
+                    </span>
+                    <span class="wf" aria-hidden="true"></span>
+                </a>
+
+                <span class="play" id="play" aria-hidden="true"></span>
+            </div>
+
+            <div class="tl-foot">
+                <span class="tagline">Que se note.</span>
+                <span class="fl">
+                    <a href="tel:+573209263077">320 926 3077</a>
+                    <a href="mailto:cotizaciones@gianvisuals.com">cotizaciones@gianvisuals.com</a>
+                    <span class="mono" id="cr"></span>
+                </span>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+(function(){
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---- WhatsApp ---- */
+    var phone = "573209263077";
+    var msg = encodeURIComponent("Hola Gian, llegué a una página 404 en gianvisuals.com y quiero hablar contigo.");
+    var waLink = "https://wa.me/" + phone + "?text=" + msg;
+    ["wa","wa2"].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.setAttribute("href", waLink);
+    });
+    document.getElementById("cr").textContent = "© " + new Date().getFullYear() + " Gian Visuals";
+
+    /* ---- Formas de onda de cada clip (determinísticas) ---- */
+    var BARS = 26;
+    document.querySelectorAll(".wf").forEach(function(wf, ci){
+        var html = "";
+        for(var i=0;i<BARS;i++){
+            var s = Math.sin((i+ci*7)*0.9) * Math.cos((i+ci*3)*0.35);
+            var h = 18 + Math.abs(s) * 78 + (i%3===0 ? 6 : 0);
+            html += '<i style="height:' + h.toFixed(1) + '%"></i>';
+        }
+        wf.innerHTML = html;
+    });
+
+    /* ---- Glitch del 404 ---- */
+    var g = document.getElementById("g404"), gT = null;
+    function glitch(){
+        if(reduce || !g) return;
+        g.classList.remove("on");
+        void g.offsetWidth;
+        g.classList.add("on");
+        clearTimeout(gT);
+        gT = setTimeout(function(){ g.classList.remove("on"); }, 460);
+    }
+    if(!reduce){
+        setTimeout(glitch, 700);
+        setInterval(function(){ if(Math.random() > .45) glitch(); }, 5200);
+    }
+
+    /* ---- Cabezal de reproducción + timecode ---- */
+    var track = document.getElementById("track"),
+        play  = document.getElementById("play"),
+        gapEl = document.getElementById("gap"),
+        tcEl  = document.getElementById("tc"),
+        nowEl = document.getElementById("now"),
+        clips = [];
+    var W = 0, gapA = 0, gapB = 0, TOTAL = 300, hold = null;
+
+    function measure(){
+        W = track.offsetWidth || 1;
+        gapA = gapEl.offsetLeft / W;
+        gapB = (gapEl.offsetLeft + gapEl.offsetWidth) / W;
+        clips = [];
+        track.querySelectorAll("a.clip").forEach(function(el){
+            clips.push({ el:el, a:el.offsetLeft/W, b:(el.offsetLeft+el.offsetWidth)/W, name:el.dataset.name });
+        });
+        /* El hueco cae exactamente en el timecode 00:04:04 */
+        var mid = (gapA + gapB) / 2;
+        TOTAL = mid > 0.02 ? 244 / mid : 300;
+    }
+
+    function tc(p){
+        var t = Math.max(0, p) * TOTAL,
+            h = Math.floor(t/3600), m = Math.floor(t/60)%60, s = Math.floor(t)%60,
+            f = Math.floor((t % 1) * 24);
+        function z(n){ return n < 10 ? "0"+n : ""+n; }
+        return z(h)+":"+z(m)+":"+z(s)+":"+z(f);
+    }
+
+    var pos = 0, last = 0, wasIn = false, SPEED = 1/12000;
+    function label(p){
+        if(p >= gapA && p <= gapB) return "señal perdida";
+        for(var i=0;i<clips.length;i++){ if(p >= clips[i].a && p <= clips[i].b) return clips[i].name; }
+        return "—";
+    }
+    function paint(){
+        play.style.transform = "translate3d(" + (pos * W).toFixed(1) + "px,0,0)";
+        tcEl.textContent = tc(pos);
+        var l = label(pos);
+        if(nowEl.textContent !== l) nowEl.textContent = l;
+    }
+    function frame(t){
+        if(!last) last = t;
+        var dt = Math.min(t - last, 60); last = t;
+        if(hold !== null){
+            pos += (hold - pos) * 0.16;
+        }else{
+            var inGap = pos >= gapA && pos <= gapB;
+            if(inGap && !wasIn) glitch();
+            wasIn = inGap;
+            pos += SPEED * dt * (inGap ? 0.3 : 1);
+            if(inGap) pos += (Math.random() - .5) * 0.004;   /* trepidación del cabezal */
+            if(pos > 1){ pos = 0; wasIn = false; }
+        }
+        paint();
+        requestAnimationFrame(frame);
+    }
+
+    if(track && play){
+        measure();
+        var rt;
+        window.addEventListener("resize", function(){
+            clearTimeout(rt);
+            rt = setTimeout(function(){ measure(); paint(); }, 140);
+        });
+        if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); paint(); });
+
+        /* Hover / foco: el cabezal salta al clip y espera ahí */
+        track.querySelectorAll("a.clip").forEach(function(el){
+            function to(){
+                var c = (el.offsetLeft + el.offsetWidth/2) / (track.offsetWidth || 1);
+                hold = c; wasIn = false;
+                nowEl.textContent = el.dataset.name;
+            }
+            function off(){ hold = null; }
+            el.addEventListener("mouseenter", to);
+            el.addEventListener("mouseleave", off);
+            el.addEventListener("focus", to);
+            el.addEventListener("blur", off);
+        });
+
+        if(reduce){
+            pos = 0.04; paint();
+        }else{
+            requestAnimationFrame(frame);
+        }
+    }
+
+    /* ---- Foco de luz que sigue el cursor ---- */
+    var spot = document.getElementById("spot");
+    if(spot && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches){
+        var mx = innerWidth/2, my = innerHeight/2, sx = mx, sy = my, on = false;
+        addEventListener("pointermove", function(e){
+            mx = e.clientX; my = e.clientY;
+            if(!on){ on = true; spot.style.opacity = "1"; }
+        }, {passive:true});
+        (function loop(){
+            sx += (mx - sx) * .09; sy += (my - sy) * .09;
+            spot.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0) translate(-50%,-50%)";
+            requestAnimationFrame(loop);
+        })();
+    }
+
+    /* ---- Partículas de polvo en el haz de luz ---- */
+    var cv = document.getElementById("dust");
+    if(cv && !reduce){
+        var ctx = cv.getContext("2d"), ps = [], dpr = Math.min(devicePixelRatio || 1, 2), w = 0, h = 0;
+        function size(){
+            w = cv.clientWidth; h = cv.clientHeight;
+            cv.width = w * dpr; cv.height = h * dpr;
+            ctx.setTransform(dpr,0,0,dpr,0,0);
+            var n = Math.round(Math.min(w * h / 22000, 70));
+            ps = [];
+            for(var i=0;i<n;i++){
+                ps.push({ x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.7+.4,
+                          vx:(Math.random()-.5)*.16, vy:-(Math.random()*.16+.03),
+                          a:Math.random()*.45+.12, ph:Math.random()*6.28 });
+            }
+        }
+        size();
+        var rz; addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(size, 180); });
+        (function draw(t){
+            ctx.clearRect(0,0,w,h);
+            for(var i=0;i<ps.length;i++){
+                var p = ps[i];
+                p.x += p.vx; p.y += p.vy;
+                if(p.y < -6){ p.y = h + 6; p.x = Math.random()*w; }
+                if(p.x < -6) p.x = w + 6; else if(p.x > w + 6) p.x = -6;
+                var tw = .6 + .4 * Math.sin(t/900 + p.ph);
+                var gr = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+                gr.addColorStop(0,"rgba(186,214,255," + (p.a*tw).toFixed(3) + ")");
+                gr.addColorStop(1,"rgba(79,125,249,0)");
+                ctx.fillStyle = gr;
+                ctx.beginPath(); ctx.arc(p.x,p.y,p.r*4,0,6.2832); ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        })(0);
+    }
+})();
+</script>
+</body>
+</html>
