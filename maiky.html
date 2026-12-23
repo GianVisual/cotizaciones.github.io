@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotización Maiky Mejía | Gian Visuals</title>
+<meta name="description" content="Sesión de fotos urbana para tu moto, lista para redes sociales.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080B14">
+<meta property="og:title" content="Cotización para Maiky · Gian Visuals">
+<meta property="og:description" content="Sesión de fotos urbana para tu moto, lista para redes sociales.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B14'/%3E%3Cpath d='M18 20h28v6H24v12h12v-5h-7v-6h13v17H18z' fill='%234F7DF9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   GIAN VISUALS — Cotización minimalista
+   Una sola pantalla: saludo, qué incluye, precio y botón.
+   ================================================================ */
+:root{
+    --bg:#080B14;
+    --card:rgba(18,25,44,.55);
+    --grad:linear-gradient(92deg,#38BDF8 0%,#4F7DF9 100%);
+    --grad-strong:linear-gradient(120deg,#38BDF8 0%,#4F7DF9 55%,#2563EB 100%);
+    --metal:linear-gradient(180deg,#F5F9FF 0%,#8FA7CA 100%);
+    --soft:#9DBBE6;
+    --line:rgba(255,255,255,.09);
+    --muted:#93A0BC;
+    --glow:rgba(79,125,249,.42);
+    --ease:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+    background:
+        radial-gradient(110% 70% at 50% -10%,rgba(79,125,249,.18) 0%,transparent 60%),
+        radial-gradient(80% 60% at 90% 110%,rgba(56,189,248,.10) 0%,transparent 60%),
+        var(--bg);
+    color:#fff;font-family:'Inter',system-ui,sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column;
+}
+a{color:inherit;text-decoration:none}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.metal{background:var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
+
+/* Nav */
+nav{padding:26px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Kanit',sans-serif;font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.doc{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* Contenido */
+main{flex:1;display:flex;align-items:center;padding:20px 0 48px}
+.greet{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.35rem;color:var(--soft)}
+h1{font-family:'Kanit',sans-serif;font-weight:800;font-size:clamp(2.2rem,8vw,3.2rem);line-height:1.02;letter-spacing:-.02em;margin-top:4px}
+.lead{color:var(--muted);margin-top:14px;font-size:1rem;max-width:420px}
+
+.card{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 24px;backdrop-filter:blur(8px)}
+.row{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .k{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.row .v{text-align:right;font-weight:500;font-size:.95rem}
+
+.price{margin-top:30px;text-align:center}
+.price .lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.price .amount{font-family:'Kanit',sans-serif;font-weight:800;font-size:clamp(3rem,14vw,4.2rem);line-height:1;margin-top:8px;letter-spacing:-.02em}
+.price .pay{margin-top:14px;display:inline-block;padding:8px 16px;border-radius:40px;font-size:.85rem;font-weight:500;color:#E2E8F0;background:rgba(79,125,249,.12);border:1px solid rgba(79,125,249,.3)}
+.price .cur{display:block;margin-top:8px;color:var(--muted);font-size:.85rem;letter-spacing:.08em}
+
+.cta{margin-top:30px;display:flex;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;padding:17px 28px;border-radius:60px;
+    background:var(--grad-strong);color:#fff;font-weight:600;font-size:1rem;box-shadow:0 10px 30px var(--glow);
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px var(--glow)}
+.btn svg{width:20px;height:20px;fill:currentColor}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:26px 0 30px;text-align:center}
+.fc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.85rem;color:var(--muted)}
+.fc a:hover{color:#fff}
+.cr{margin-top:12px;font-size:.75rem;color:rgba(147,160,188,.7)}
+
+/* Entrada suave */
+.in{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+    <nav>
+        <div class="wrap">
+            <a href="https://gianvisuals.com" target="_blank" rel="noopener" class="logo">GIAN <span class="grad-text">VISUALS</span></a>
+            <span class="doc">Cotización</span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="wrap">
+            <p class="greet in">Hola, Maiky</p>
+            <h1 class="in d1"><span class="metal">Tu moto,</span><br><span class="grad-text">en modo calle.</span></h1>
+            <p class="lead in d1">Una sesión de fotos urbana, pensada para tus redes sociales.</p>
+
+            <div class="card in d2">
+                <div class="row"><span class="k">Cliente</span><span class="v">Maiky Mejía</span></div>
+                <div class="row"><span class="k">Servicio</span><span class="v">Sesión de fotos profesional de tu moto, estilo urbano</span></div>
+                <div class="row"><span class="k">Duración</span><span class="v">Entre 1 h y 1 h 30</span></div>
+                <div class="row"><span class="k">Entrega</span><span class="v">Las mejores fotos de la sesión, editadas profesionalmente, en los próximos 10 días hábiles</span></div>
+            </div>
+
+            <div class="price in d3">
+                <span class="lbl">Inversión</span>
+                <div class="amount metal">$200.000</div>
+                <span class="cur">COP</span>
+                <p class="pay">50% para reservar la fecha</p>
+            </div>
+
+            <div class="cta in d3">
+                <a class="btn" id="wa" href="#" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.06c-.24.68-1.42 1.3-1.96 1.35-.5.05-.97.23-3.28-.68-2.78-1.1-4.55-3.95-4.69-4.13-.13-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34h.52c.17 0 .4-.06.62.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.6.75 1.87.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>
+                    Confirmar la sesión
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="fc">
+                <a href="tel:3209263077">320 926 3077</a>
+                <a href="mailto:cotizaciones@gianvisuals.com">cotizaciones@gianvisuals.com</a>
+                <a href="https://gianvisuals.com" target="_blank" rel="noopener">gianvisuals.com</a>
+            </div>
+            <p class="cr" id="cr"></p>
+        </div>
+    </footer>
+
+    <script>
+    (function(){
+        var phone = "573209263077";
+        var msg = encodeURIComponent("Hola Gian, soy Maiky. Vi la cotización de la sesión de fotos de mi moto y quiero confirmarla. ¿Cuándo la hacemos?");
+        document.getElementById("wa").href = "https://wa.me/" + phone + "?text=" + msg;
+        document.getElementById("cr").innerHTML = "&copy; " + new Date().getFullYear() + " Gian Visuals · Cotización para Maiky Mejía";
+    })();
+    </script>
+</body>
+</html>
